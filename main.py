@@ -101,15 +101,15 @@ def O(v):v.sort(key=lambda m:(-len(m[1]),-sum(100+200*((bk|wk)>>c&1)for c in m[1
 def X(d,a,b,p,q=0):
  global nodes
  nodes+=1
- if nodes>BUDGET:raise StopIteration
+ if nodes>BUDGET:return 0
  if quiet>=40 or gply+p>=400:return 0
  v=G()
  if not v:return -MATE+p
+ t=None
  if d<=0:
   if not v[0][1]or q>=12:return E()
-  t=None
  else:
-  k=(bm,bk,wm,wk,side,quiet);e=TT.get(k);t=None
+  k=(bm,bk,wm,wk,side,quiet);e=TT.get(k)
   if e is not None and e[0]>=d:
    _,z,f,y=e
    if f==0:return z
@@ -123,6 +123,7 @@ def X(d,a,b,p,q=0):
  for mv in v:
   if d<=0 and not mv[1]:break
   D(mv);z=-X(d-1,-b,-a,p+1,q+1 if d<=0 else 0);U()
+  if nodes>BUDGET:return 0
   if z>s:s=z;y=mv
   if z>a:a=z
   if a>=b:break
@@ -134,17 +135,16 @@ def C():
  if len(v)==1:return v[0]
  O(v);b=v[0];nodes=0
  for d in range(2,30,2):
-  try:
-   w=[b]+[m for m in v if m!=b];s=-MATE-1;y=b;a=-MATE-1
-   for mv in w:
-    D(mv);z=-X(d-1,-MATE,-a,1);U()
-    if z>s:s=z;y=mv
-    if z>a:a=z
-   b=y;v=w
-  except StopIteration:break
+  w=[b]+[m for m in v if m!=b];s=-MATE-1;y=b;a=-MATE-1
+  for mv in w:
+   D(mv);z=-X(d-1,-MATE,-a,1);U()
+   if nodes>BUDGET:break
+   if z>s:s=z;y=mv
+   if z>a:a=z
+  if nodes>BUDGET:break
+  b=y;v=w
  return b
-def Q(a,b):
- with u.urlopen(u.Request(V+a,data=json.dumps(b).encode()))as r:return json.load(r)
+def Q(a,b):return json.load(u.urlopen(u.Request(V+a,data=json.dumps(b).encode())))
 def main():
  global gply
  g=Q("/game",{})

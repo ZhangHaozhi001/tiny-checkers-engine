@@ -1,3 +1,4 @@
+# negamax+TT+QS
 import json,os,urllib.request as u
 V=os.getenv("MAKEFUN_ENV_URL")
 MATE=10**6
@@ -26,7 +27,7 @@ quiet=0
 gply=0
 undo=[]
 nodes=0
-BUDGET=8192
+BUDGET=8000
 TT={}
 def Z(p):
  global bm,bk,wm,wk,side,quiet

@@ -26,7 +26,7 @@ quiet=0
 gply=0
 undo=[]
 nodes=0
-BUDGET=8000
+BUDGET=8192
 TT={}
 def Z(p):
  global bm,bk,wm,wk,side,quiet
